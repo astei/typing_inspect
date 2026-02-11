@@ -364,7 +364,7 @@ def get_origin(tp):
             # In Python 3.14, Union[...] is not an instance of
             # typingGenericAlias, but it does have an `__origin__`, so check for
             # Unions explicitly.
-            is_union_type(tp)
+            (sys.version_info[:3] >= (3, 14, 0) and is_union_type(tp))
         ):
             return tp.__origin__ if tp.__origin__ is not ClassVar else None
         if tp is Generic:
